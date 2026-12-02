@@ -1,6 +1,6 @@
 {
   "name": "mcu-workbench-project-management",
   "version": "1.0.0",
-  "description": "MCU Workbench project management Skills.",
+  "description": "THEM Project Management for embedded project state and document context.",
   "skills": "./skills/"
 }

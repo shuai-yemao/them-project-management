@@ -1,0 +1,23 @@
+{
+  "name": "them-project-management",
+  "owner": {
+    "name": "TNSH"
+  },
+  "metadata": {
+    "description": "THEM Project Management — embedded team and document context Skills."
+  },
+  "plugins": [
+    {
+      "name": "mcu-workbench-project-management",
+      "source": ".",
+      "description": "THEM Project Management: team synchronization, shared state and document context.",
+      "version": "1.0.0",
+      "author": {
+        "name": "TNSH"
+      },
+      "repository": "https://github.com/shuai-yemao/them-project-management",
+      "license": "MIT",
+      "category": "Developer Tools"
+    }
+  ]
+}

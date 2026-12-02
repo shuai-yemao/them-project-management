@@ -1,0 +1,20 @@
+{
+  "name": "them-project-management",
+  "interface": {
+    "displayName": "THEM Project Management"
+  },
+  "plugins": [
+    {
+      "name": "mcu-workbench-project-management",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/shuai-yemao/them-project-management"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
