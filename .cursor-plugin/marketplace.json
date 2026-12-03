@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "mcu-workbench-project-management",
+      "name": "them-project-management",
       "source": ".",
       "description": "THEM Project Management: team synchronization, shared state and document context.",
       "version": "1.0.0",

@@ -1,5 +1,5 @@
 {
-  "id": "mcu-workbench-project-management",
+  "id": "them-project-management",
   "version": "1.0.0",
   "description": "THEM Project Management: team rules, shared project status, task logs and document context.",
   "skills": "./skills/",

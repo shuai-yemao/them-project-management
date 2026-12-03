@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "mcu-workbench-project-management",
+      "name": "them-project-management",
       "source": {
         "source": "url",
         "url": "https://github.com/shuai-yemao/them-project-management"

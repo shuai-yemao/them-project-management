@@ -10,7 +10,7 @@ THEM 是 **TNSH's Embedded** 的缩写。THEM Project Management 管理嵌入式
 
 ```sh
 codex plugin marketplace add shuai-yemao/them-project-management
-codex plugin add mcu-workbench-project-management@them-project-management
+codex plugin add them-project-management@them-project-management
 ```
 
 刷新 GitHub 来源：

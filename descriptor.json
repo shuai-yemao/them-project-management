@@ -1,10 +1,10 @@
 {
-  "id": "mcu-workbench-project-management",
+  "id": "them-project-management",
   "version": "1.0.0",
   "capabilities": [
     {
       "id": "project-management",
-      "ownerPlugin": "mcu-workbench-project-management",
+      "ownerPlugin": "them-project-management",
       "version": "1.0.0",
       "permissions": [
         "team-sync",
