@@ -2,7 +2,7 @@
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Project Management 管理嵌入式项目的团队协作状态和文档上下文，包含 Team Sync 与 Doc Context 两项 Skills，并提供项目文档上下文 API/CLI。
 
-本仓库独立维护两个 Skills、Doc Context runtime/CLI、最小本地 contracts/link helper、Skill map、测试和校验工具。`workflow-document-context` 保持原 Skill ID 与项目数据格式；根仓库兼容命令会在 T-010 切换后委托给本仓库。
+本仓库独立维护七个 Skills、Doc Context runtime/CLI、最小本地 contracts/link helper、Skill map、测试和校验工具。`workflow-document-context` 保持原 Skill ID 与项目数据格式；根仓库兼容命令会在 T-010 切换后委托给本仓库。
 
 ## 安装与更新
 
@@ -33,6 +33,7 @@ git clone https://github.com/shuai-yemao/them-project-management.git ~/.cursor/p
 
 - `embedded-team-sync`：初始化和维护 `.ai/TEAM_RULES.md`、`PROJECT_STATUS.md`、`SKILL_REGISTRY.md`、追加式 `TASK_LOG.md`，保护既有项目数据并记录任务状态、阻塞和验证证据。
 - `workflow-document-context`：管理 README 受管区块、文档/需求/决策索引、生命周期、版本关系、对话 handoff 和按 request/conversation 选择的最小上下文。
+- `embedded-change-report`、`embedded-llm-guardrails`、`embedded-production-test-tool`、`embedded-project-intake`、`market-mrd-analyst`：维护工程变更报告、LLM 边界、生产测试工具脚手架、工程接手分析及市场 MRD 流程。
 - Doc Context runtime/CLI：项目扫描、初始化、同步、校验、文档/对话/决策登记、handoff、草稿提升和归档。
 - Codex 与 Cursor 单插件注册、包内 Skill map、Markdown link validator、受保护 Skill 投影和 Jest/CI 验证。
 

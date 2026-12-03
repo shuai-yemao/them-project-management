@@ -2,10 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const { pluginSkills, resolveSkillId } = require('../lib/skill-map');
 
-const expected = ['embedded-team-sync', 'workflow-document-context'];
+const expected = ['embedded-team-sync', 'workflow-document-context', 'embedded-change-report', 'embedded-llm-guardrails', 'embedded-production-test-tool', 'embedded-project-intake', 'market-mrd-analyst'];
 
 describe('Project Management local Skill map', () => {
-  test('registers only the two project-management Skills from package-local paths', () => {
+  test('registers only the seven project-management Skills from package-local paths', () => {
     expect(pluginSkills.map(skill => skill.id)).toEqual(expected);
     expect(pluginSkills.every(skill => skill.kind === 'canonical' && skill.sourcePath.startsWith('skills/'))).toBe(true);
     for (const skill of pluginSkills) {

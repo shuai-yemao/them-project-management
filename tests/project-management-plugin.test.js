@@ -17,11 +17,11 @@ describe('Project Management independent plugin package', () => {
     }
   });
 
-  test('local validator closes the two Skill sources and link graph', () => {
+  test('local validator closes the seven Skill sources and link graph', () => {
     const { validateProjectManagementPlugin } = require('../scripts/validate');
     const result = validateProjectManagementPlugin();
     expect(result.valid).toBe(true);
-    expect(result.skillCount).toBe(2);
+    expect(result.skillCount).toBe(7);
     expect(result.missingSkills).toHaveLength(0);
     expect(result.linkErrors).toBe(0);
     expect(result.sharedFileCount).toBe(0);

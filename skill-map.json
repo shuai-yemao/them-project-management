@@ -12,6 +12,36 @@
       "kind": "canonical",
       "sourcePath": "skills/workflow-document-context",
       "projectionPath": "skills/workflow/workflow-document-context"
+    },
+    {
+      "id": "embedded-change-report",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-change-report",
+      "projectionPath": "skills/embedded-change-report"
+    },
+    {
+      "id": "embedded-llm-guardrails",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-llm-guardrails",
+      "projectionPath": "skills/embedded-llm-guardrails"
+    },
+    {
+      "id": "embedded-production-test-tool",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-production-test-tool",
+      "projectionPath": "skills/embedded-production-test-tool"
+    },
+    {
+      "id": "embedded-project-intake",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-project-intake",
+      "projectionPath": "skills/embedded-project-intake"
+    },
+    {
+      "id": "market-mrd-analyst",
+      "kind": "canonical",
+      "sourcePath": "skills/market-mrd-analyst",
+      "projectionPath": "skills/market-mrd-analyst"
     }
   ]
 }
