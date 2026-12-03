@@ -26,12 +26,6 @@
       "projectionPath": "skills/embedded-llm-guardrails"
     },
     {
-      "id": "embedded-production-test-tool",
-      "kind": "canonical",
-      "sourcePath": "skills/embedded-production-test-tool",
-      "projectionPath": "skills/embedded-production-test-tool"
-    },
-    {
       "id": "embedded-project-intake",
       "kind": "canonical",
       "sourcePath": "skills/embedded-project-intake",
@@ -42,6 +36,54 @@
       "kind": "canonical",
       "sourcePath": "skills/market-mrd-analyst",
       "projectionPath": "skills/market-mrd-analyst"
+    },
+    {
+      "id": "chip-driver-manual",
+      "kind": "canonical",
+      "sourcePath": "skills/chip-driver-manual",
+      "projectionPath": "skills/chip-driver-manual"
+    },
+    {
+      "id": "chip-resource-finder",
+      "kind": "canonical",
+      "sourcePath": "skills/chip-resource-finder",
+      "projectionPath": "skills/chip-resource-finder"
+    },
+    {
+      "id": "embedded-architecture-planner",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-architecture-planner",
+      "projectionPath": "skills/embedded-architecture-planner"
+    },
+    {
+      "id": "embedded-coding-standard",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-coding-standard",
+      "projectionPath": "skills/embedded-coding-standard"
+    },
+    {
+      "id": "embedded-minimal-project-builder",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-minimal-project-builder",
+      "projectionPath": "skills/embedded-minimal-project-builder"
+    },
+    {
+      "id": "embedded-prd-to-logic",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-prd-to-logic",
+      "projectionPath": "skills/embedded-prd-to-logic"
+    },
+    {
+      "id": "embedded-project-scaffold",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-project-scaffold",
+      "projectionPath": "skills/embedded-project-scaffold"
+    },
+    {
+      "id": "mrd-to-prd",
+      "kind": "canonical",
+      "sourcePath": "skills/mrd-to-prd",
+      "projectionPath": "skills/mrd-to-prd"
     }
   ]
 }
