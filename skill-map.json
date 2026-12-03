@@ -38,18 +38,6 @@
       "projectionPath": "skills/market-mrd-analyst"
     },
     {
-      "id": "chip-driver-manual",
-      "kind": "canonical",
-      "sourcePath": "skills/chip-driver-manual",
-      "projectionPath": "skills/chip-driver-manual"
-    },
-    {
-      "id": "chip-resource-finder",
-      "kind": "canonical",
-      "sourcePath": "skills/chip-resource-finder",
-      "projectionPath": "skills/chip-resource-finder"
-    },
-    {
       "id": "embedded-architecture-planner",
       "kind": "canonical",
       "sourcePath": "skills/embedded-architecture-planner",
