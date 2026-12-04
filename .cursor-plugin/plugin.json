@@ -4,5 +4,6 @@
   "description": "THEM Project Management for embedded project workflows, document governance and team coordination.",
   "skills": [
     "./skills/"
-  ]
+  ],
+  "commands": "./commands/"
 }

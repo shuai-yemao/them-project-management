@@ -65,3 +65,9 @@ npm run sync:skills -- --project-root /absolute/path/to/project
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+
+## Core Skill commands
+
+Cursor: /use-pm-embedded-project-workflow, /use-pm-embedded-project-intake, /use-pm-embedded-project-scaffold, /use-pm-embedded-change-report, /use-pm-embedded-team-sync
+
+Codex: invoke $embedded-project-workflow, $embedded-project-intake, $embedded-project-scaffold, $embedded-change-report, $embedded-team-sync
