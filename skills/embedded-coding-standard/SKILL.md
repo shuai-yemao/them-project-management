@@ -18,6 +18,10 @@ description: >-
 2. **第三方标准代码审查**：按 MISRA C、CERT C、BARR-C、华为 C 规范、FreeRTOS、
    安全规则、C 语言陷阱审查固件 / 驱动 / HAL / ISR / RTOS 代码。
 
+## 项目流程接入
+
+新项目在公共规则初始化阶段按模板生成 `.ai/coding-standard.md`；旧项目先读取并记录现有格式/注释基线，缺项只提出建议，不触发全仓格式化。代码规范正文仍由本 Skill 和项目 `.ai/coding-standard.md` 持有；正式文档类型、位置和索引遵循 [项目文档治理](../embedded-project-governance/SKILL.md)。
+
 ## 如何路由
 
 - **初始化本地规范**（首次为工程建立编码规范）：运行

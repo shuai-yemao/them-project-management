@@ -9,6 +9,10 @@ description: >-
 
 为嵌入式固件项目维护轻量级团队协作状态。保持流程小而明确：共享规则、当前状态、共享 skills 和任务历史。
 
+## 项目流程接入
+
+新项目在公共规则初始化阶段建立 `.ai/` 状态；旧项目先读取现有状态并渐进更新。按 [项目文档治理](../embedded-project-governance/SKILL.md) 登记正式文档索引，但 Team Sync 只拥有下方 `.ai/` 协作文件和快照，不拥有 README 或正式文档索引，也不复制 `.ai/coding-standard.md` 的代码规则正文。
+
 ## 核心文件
 
 本 skill 管理项目内 `.ai/` 目录下的四个文件：
@@ -21,7 +25,7 @@ description: >-
   TASK_LOG.md
 ```
 
-- `TEAM_RULES.md`：团队编码格式、提交风格、编辑边界、验证规则和 AI 使用规则。
+- `TEAM_RULES.md`：团队协作流程、提交风格、编辑边界、验证记录和 AI 使用约定；代码格式、命名与注释规则只引用 `.ai/coding-standard.md`，由 Coding Standard 维护。
 - `PROJECT_STATUS.md`：当前阶段、构建/测试/烧录状态、风险、阻塞项和下一步。
 - `SKILL_REGISTRY.md`：项目可用的共享 skills、工具和脚本。
 - `TASK_LOG.md`：用于交接和进度同步的 append-only 任务记录。

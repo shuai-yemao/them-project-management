@@ -8,10 +8,16 @@
       "projectionPath": "skills/embedded-team-sync"
     },
     {
-      "id": "workflow-document-context",
+      "id": "embedded-project-workflow",
       "kind": "canonical",
-      "sourcePath": "skills/workflow-document-context",
-      "projectionPath": "skills/workflow/workflow-document-context"
+      "sourcePath": "skills/embedded-project-workflow",
+      "projectionPath": "skills/embedded-project-workflow"
+    },
+    {
+      "id": "embedded-project-governance",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-project-governance",
+      "projectionPath": "skills/embedded-project-governance"
     },
     {
       "id": "embedded-change-report",

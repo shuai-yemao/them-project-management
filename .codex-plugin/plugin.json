@@ -1,6 +1,6 @@
 {
   "name": "them-project-management",
   "version": "1.0.0",
-  "description": "THEM Project Management for embedded project state and document context.",
+  "description": "THEM Project Management for embedded project workflows, document governance and team coordination.",
   "skills": "./skills/"
 }

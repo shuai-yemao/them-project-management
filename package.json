@@ -2,7 +2,7 @@
   "name": "them-project-management",
   "version": "1.0.0",
   "private": false,
-  "description": "THEM Project Management: team synchronization, shared project state and document context.",
+  "description": "THEM Project Management: embedded project workflows, document governance and team coordination.",
   "main": "index.js",
   "license": "MIT",
   "repository": {
@@ -18,15 +18,7 @@
     "validate:manifests": "node scripts/validate-manifests.js",
     "validate:links": "node scripts/validate-links.js",
     "prepare:skill-links": "node scripts/prepare-skill-links.js",
-    "sync:skills": "node scripts/sync-skills.js",
-    "document-context:design": "node scripts/document-context-api.js design",
-    "document-context:scan": "node scripts/document-context-api.js scan",
-    "document-context:init": "node scripts/document-context-api.js init",
-    "document-context:sync": "node scripts/document-context-api.js sync",
-    "document-context:validate": "node scripts/document-context-api.js validate",
-    "document-context:context": "node scripts/document-context-api.js context",
-    "document-context:promote": "node scripts/document-context-api.js promote",
-    "document-context:archive": "node scripts/document-context-api.js archive"
+    "sync:skills": "node scripts/sync-skills.js"
   },
   "devDependencies": {
     "jest": "^29.7.0"

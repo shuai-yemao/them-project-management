@@ -8,6 +8,12 @@ description: >-
 
 # Embedded Project Scaffold
 
+## Default Firmware Framework
+
+For a new product's firmware repository, use `https://github.com/shuai-yemao/embedded_framework` as the default framework source. An explicitly supplied local checkout overrides that URL; do not clone remote sources when the user selected a local path. Before copying or writing, inspect the selected revision's README and actual tree, record source URL/path, branch, commit SHA, and inspection date, and map the confirmed MCU-Workbench layers into that revision's real directories. Do not infer file names, APIs, build commands, or layer internals from README statements alone. Preserve the template's existing organization and identify unknowns for evidence-based follow-up.
+
+See [firmware framework integration](references/firmware-framework-integration.md) for the confirmed top-level contract and initialization record.
+
 ## 目的
 
 使用此 skill 将厂商资料转化为最小、可构建的嵌入式项目。优先建立一个小而可检查的项目，在添加可选框架代码前，先证明时钟、启动、引脚、链接脚本、构建系统和一个请求的硬件路径可用。
@@ -20,7 +26,7 @@ description: >-
 
 ## 工作流
 
-1. 确认目标 MCU/芯片/板卡、请求功能、构建主机、编译器、调试探针、RTOS/bare-metal 偏好和可用来源材料。
+1. 确认目标 MCU/芯片/板卡、请求功能、构建主机、编译器、调试探针、RTOS/bare-metal 偏好和可用来源材料。新产品固件仓库还要选择默认 `embedded_framework` 来源或用户明确指定的本地覆盖，并锁定 revision。
 2. 搜索、下载或生成前，阅读 `references/clarification-gate.md`。如果必要信息缺失或含糊，停止并向用户提出简洁问题，不要猜测。
 3. 如果用户只提供型号/参数或要求获取资料，阅读 `references/material-acquisition.md` 并收集官方链接、依赖说明和下载检查清单。仅当用户明确要求自动下载，或文件很小、公开、直链且低风险时下载文件。
 4. 检查厂商文件前，阅读 `references/source-intake.md`。
@@ -36,7 +42,7 @@ description: >-
 10. 完成实现或审查前，阅读 `references/bringup-checklist.md`。
 11. 可选运行 `scripts/project_inventory.mjs <source-dir>`，在选择文件前汇总厂商源码树。
 12. 仅对 agent 或用户显式选择的 URL 使用 `scripts/download_materials.mjs <manifest.json> <output-dir>`，并且只有在 `references/material-acquisition.md` 的下载策略允许时使用；不要将它作为网页爬虫或 SDK 依赖解析器。
-13. 创建最小有用项目，并保持清晰的归属边界：
+13. 新产品固件以所选 `embedded_framework` revision 为起点，保留真实目录和配置约定；仅把 App、Service、Platform、Impl、Vendor 职责映射到该 checkout 实际验证的路径。只增加或适配满足请求所需的最小可构建目标。仅当用户明确选择不使用框架模板的独立项目时，才使用以下通用布局：
    - `src/`：用户代码。
    - `include/`：项目公共头文件。
    - `startup/`：启动汇编/C 和向量表文件。

@@ -7,6 +7,10 @@ description: 用于在已有嵌入式产品、单片机、RTOS、驱动、板级
 
 本技能用于约束 LLM 在嵌入式产品开发中的代码修改行为。目标是让 LLM 在用户确认的边界内生成最小补丁，并先完成最小验证闭环，而不是接管整个工程或一次性实现完整方案。
 
+## 项目流程接入
+
+新项目在公共规则阶段建立 AI 编辑边界；旧项目先盘点已有保护规则，遵守现有验证代码、生成文件和硬件风险边界。Guardrails 只拥有 AI 修改权限/风险边界，不定义正式文档索引或代码格式；项目文档归档遵循 [项目文档治理](../embedded-project-governance/SKILL.md)，代码规则由 [Coding Standard](../embedded-coding-standard/SKILL.md) 维护。
+
 ## 触发条件
 
 当用户执行 `/embedded-llm-guardrails` 时触发。典型场景：

@@ -4,13 +4,13 @@
     "name": "TNSH"
   },
   "metadata": {
-    "description": "THEM Project Management — embedded team and document context Skills."
+    "description": "THEM Project Management — embedded project workflows, document governance and team coordination Skills."
   },
   "plugins": [
     {
       "name": "them-project-management",
       "source": ".",
-      "description": "THEM Project Management: team synchronization, shared state and document context.",
+      "description": "THEM Project Management: embedded project workflows, document governance and team coordination.",
       "version": "1.0.0",
       "author": {
         "name": "TNSH"

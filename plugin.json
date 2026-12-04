@@ -1,7 +1,7 @@
 {
   "id": "them-project-management",
   "version": "1.0.0",
-  "description": "THEM Project Management: team rules, shared project status, task logs and document context.",
+  "description": "THEM Project Management: embedded project workflows, document governance and team coordination.",
   "skills": "./skills/",
   "hosts": [
     "codex",

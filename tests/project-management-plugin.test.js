@@ -9,26 +9,30 @@ describe('Project Management independent plugin package', () => {
     const pkg = require('../package.json');
     const codex = require('../.codex-plugin/plugin.json');
     const cursor = require('../.cursor-plugin/plugin.json');
+    const cursorMarketplace = require('../.cursor-plugin/marketplace.json');
     expect([descriptor.id, plugin.id, pkg.name, codex.name, cursor.name]).toEqual(Array(5).fill('them-project-management'));
     expect(plugin.hosts).toEqual(['codex', 'cursor']);
     expect(pkg.private).toBe(false);
-    for (const script of ['document-context:design', 'document-context:scan', 'document-context:init', 'document-context:sync', 'document-context:validate', 'document-context:context', 'document-context:promote', 'document-context:archive']) {
-      expect(pkg.scripts[script]).toBeDefined();
-    }
+    expect(Object.keys(pkg.scripts).filter(script => script.startsWith('document-context:'))).toEqual([]);
+    expect(descriptor.capabilities[0].permissions).not.toContain('document-context');
+    expect(descriptor.capabilities[0].permissions).toEqual(expect.arrayContaining(['project-workflow', 'project-governance']));
+    const descriptions = [pkg.description, plugin.description, descriptor.description, codex.description, cursor.description,
+      cursorMarketplace.metadata.description, cursorMarketplace.plugins[0].description];
+    expect(descriptions.join('\n')).not.toMatch(/document context|workflow-document-context|Doc Context/i);
   });
 
-  test('local validator closes the seven Skill sources and link graph', () => {
+  test('local validator closes the thirteen Skill sources and link graph', () => {
     const { validateProjectManagementPlugin } = require('../scripts/validate');
     const result = validateProjectManagementPlugin();
     expect(result.valid).toBe(true);
-    expect(result.skillCount).toBe(7);
+    expect(result.skillCount).toBe(13);
     expect(result.missingSkills).toHaveLength(0);
     expect(result.linkErrors).toBe(0);
     expect(result.sharedFileCount).toBe(0);
   });
 
-  test('runtime, CLI and helpers use package-local dependencies only', () => {
-    for (const file of ['lib/document-context.js', 'lib/document-context-context-selector.js', 'lib/document-context-readme.js', 'lib/document-context-store.js', 'scripts/document-context-api.js']) {
+  test('governance cleanup and helpers use package-local dependencies only', () => {
+    for (const file of ['skills/embedded-project-workflow/SKILL.md', 'skills/embedded-project-governance/SKILL.md', 'skills/embedded-project-governance/scripts/cleanup-legacy-doc-context.js']) {
       expect(fs.existsSync(path.join(root, file))).toBe(true);
     }
     for (const file of ['scripts/validate.js', 'scripts/sync-skills.js', 'scripts/prepare-skill-links.js', 'lib/skill-links.js', 'lib/contracts.js']) {

@@ -1,60 +1,52 @@
 # THEM Project Management
 
-THEM 是 **TNSH's Embedded** 的缩写。THEM Project Management 管理嵌入式项目的团队协作状态和文档上下文，包含 Team Sync 与 Doc Context 两项 Skills，并提供项目文档上下文 API/CLI。
+THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 13 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
 
-本仓库独立维护十二个 Skills、Doc Context runtime/CLI、最小本地 contracts/link helper、Skill map、测试和校验工具。`workflow-document-context` 保持原 Skill ID 与项目数据格式；根仓库兼容命令会在 T-010 切换后委托给本仓库。
+## 项目模式
 
-## 安装与更新
+- **新项目开发**：从产品需求和软硬件方案开始，逐步建立产品资料仓库、最小固件工程、项目规范与验证入口。产品资料模板默认使用 [`embedded-product-project`](https://github.com/shuai-yemao/embedded-product-project)，固件工程模板默认使用 [`embedded_framework`](https://github.com/shuai-yemao/embedded_framework)。
+- **旧项目接手**：先盘点仓库、文档、构建和团队规则，保留既有目录与已验证行为，再提出可追溯的补齐建议。
 
-### Codex
+统一流程入口是 [`embedded-project-workflow`](skills/embedded-project-workflow/SKILL.md)；正式项目文档、索引和 README 政策由 [`embedded-project-governance`](skills/embedded-project-governance/SKILL.md) 负责。二者分别处理流程路由与文档治理。
+
+## 主要能力
+
+- **项目流程**：识别新旧项目模式，组织阶段顺序、输入输出、交接 Skills 和关键确认门禁。
+- **文档治理**：定义项目文档类型、格式、来源、索引与生命周期；审查 README 是否适合作为读者入口。
+- **团队与代码规范**：维护共享项目状态、AI 编辑边界、编码/注释规范、接手报告和变更报告。
+- **需求与工程设计**：支持 MRD/PRD、应用逻辑、软硬件架构规划、最小固件工程构建及模板接入。
+- **旧数据清理**：Governance 提供单项目 Doc Context 清理 CLI，默认 dry-run；详细调用方式与安全前提见[清理契约](skills/embedded-project-governance/references/legacy-context-cleanup.md)。
+
+## 仓库结构
+
+| 路径 | 内容 |
+| --- | --- |
+| `skills/` | 各项能力的 canonical Skills 和参考文档 |
+| `scripts/`、`lib/` | Skill 注册/投影、manifest 与链接校验等插件工具 |
+| `tests/` | Skill、插件元数据、投影和工具的自动化测试 |
+| `skill-map.json` | 本插件 Skill ID、canonical source 与 projection 路径 |
+| `plugin.json`、`descriptor.json`、`.codex-plugin/`、`.cursor-plugin/` | 插件与宿主注册信息 |
+
+## 安装
+
+Codex：
 
 ```sh
 codex plugin marketplace add shuai-yemao/them-project-management
 codex plugin add them-project-management@them-project-management
 ```
 
-刷新 GitHub 来源：
-
-```sh
-codex plugin marketplace upgrade them-project-management
-```
-
-之后在 Codex 插件管理界面更新已安装插件。
-
-### Cursor 本地插件
+Cursor 本地安装：
 
 ```sh
 git clone https://github.com/shuai-yemao/them-project-management.git ~/.cursor/plugins/local/them-project-management
 ```
 
-更新时在本地仓库运行 `git pull`，然后在 Cursor 执行 **Developer: Reload Window**。
-
-## 功能
-
-- `embedded-team-sync`：初始化和维护 `.ai/TEAM_RULES.md`、`PROJECT_STATUS.md`、`SKILL_REGISTRY.md`、追加式 `TASK_LOG.md`，保护既有项目数据并记录任务状态、阻塞和验证证据。
-- `workflow-document-context`：管理 README 受管区块、文档/需求/决策索引、生命周期、版本关系、对话 handoff 和按 request/conversation 选择的最小上下文。
-- `embedded-change-report`、`embedded-llm-guardrails`、`embedded-project-intake`、`market-mrd-analyst`：维护工程变更报告、LLM 边界、工程接手分析及市场 MRD 流程。
-- Doc Context runtime/CLI：项目扫描、初始化、同步、校验、文档/对话/决策登记、handoff、草稿提升和归档。
-- Codex 与 Cursor 单插件注册、包内 Skill map、Markdown link validator、受保护 Skill 投影和 Jest/CI 验证。
-
-## Doc Context CLI
-
-从插件仓库根目录调用；所有项目操作都要明确指定目标工程路径：
-
-```sh
-node scripts/document-context-api.js design --root /absolute/path/to/project
-node scripts/document-context-api.js scan --root /absolute/path/to/project
-node scripts/document-context-api.js init --root /absolute/path/to/project --write
-node scripts/document-context-api.js sync --root /absolute/path/to/project --write
-node scripts/document-context-api.js validate --root /absolute/path/to/project
-node scripts/document-context-api.js context --root /absolute/path/to/project --profile request --request-id REQ-001
-```
-
-README 只更新 `mcu-workbench:readme-managed` 标记区块。`TASK_LOG.md` 默认追加；过期 `base_revision` 会标记 stale，不会静默覆盖。Team Sync 与 Doc Context 分别维护总体项目状态和对话级 handoff，可用稳定 request/conversation ID 相互引用，不复制对方主数据。
+更新本地 clone 后，在 Cursor 执行 **Developer: Reload Window**。插件不会在加载或更新时扫描、迁移或清理项目数据。
 
 ## 开发与验证
 
-需要 Node.js 18 或更高版本：
+需要 Node.js 18 或更高版本。在仓库根目录运行：
 
 ```sh
 npm ci
@@ -62,30 +54,14 @@ npm test
 npm run validate
 npm run validate:manifests
 npm run validate:links
-npm run prepare:skill-links
 ```
 
-显式投影 Skill 到目标工程：
+如需将本插件 Skills 投影到一个项目，显式指定项目根目录：
 
 ```sh
 npm run sync:skills -- --project-root /absolute/path/to/project
 ```
 
-Doc Context 的兼容 npm aliases：`document-context:design`、`scan`、`init`、`sync`、`validate`、`context`、`promote` 和 `archive`。完整 CLI 还支持 `register-document`、`register-conversation`、`register-decision` 与 `handoff` actions。
-
-## 更新记录
-
-### 1.0.0 — 2026-12-02
-
-- 从冻结源提交 `98cbc31ce23fafe41393599cd817d0e37d325d19` 拆分 Project Management 插件并保留原插件 Git 历史。
-- 将 Team Sync、Doc Context、对应 runtime/CLI 与六个根级 Doc Context 测试纳入独立仓库；新增从 Claude layering 混合测试拆出的 README/Doc Context owner coverage。
-- 增加本地 Skill map、契约/link helpers、受保护投影、双宿主 manifests、MIT 许可证和 CI。
-- GitHub 更新入口和 Cursor 本地 clone/更新流程已记录；Codex/Cursor 宿主验证在发布证据中记录。
-
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
-
-## 硬件 Skills 迁移
-
-`chip-driver-manual`、`chip-resource-finder` 已迁入 THEM Hardware 插件，Skill ID 保持原样。

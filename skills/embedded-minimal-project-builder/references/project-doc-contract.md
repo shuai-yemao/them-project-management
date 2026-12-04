@@ -16,21 +16,21 @@ Generate both `AGENTS.md` and `CLAUDE.md` by default. Keep their engineering fac
 
 Include:
 
-- Project name and one-sentence AI-driven goal.
-- Human/AI responsibility split: humans define goals and approve hardware actions; AI writes code and documents evidence.
-- Current firmware behavior and status.
-- How a human should delegate coding tasks to AI: function goal, allowed edit scope, build permission, hardware permission, and acceptance criteria.
-- Quick start with build command, artifact path, and prerequisites.
-- Directory overview matching the generated repository.
-- Key entry points: `AGENTS.md`, `CLAUDE.md`, `BUILD_FLASH_DEBUG.md`, main project path, build project file, CubeMX config, schematics, datasheets, examples.
-- Safety gates for build, flash, debug, erase, option bytes, fuses, locks, and hardware-affecting actions.
+- Project name, purpose, scope, and current project/firmware status when verified.
+- Main product/system components or a concise high-level architecture summary.
+- Key repository categories and engineering entry points that help a reader locate the project quickly.
+- Verified build/quick-start entry when available, with required environment stated briefly.
+- Links to detailed requirements, architecture, hardware, verification, build/debug, and AI guidance documents.
 
 Avoid:
 
 - Marketing-style descriptions.
 - Claims that build, flash, or debug works without local verification.
 - Datasheet values without copied project file paths when available.
+- Full directory/file dumps, document registries, task history, or complete design/verification matrices.
 - Long AI operation manuals. Put AI workflow details in `AGENTS.md` and `CLAUDE.md`.
+
+README is a reader-facing project overview. Preserve useful hand-written content; do not regenerate or rewrite an existing project README unless the user has confirmed the proposed change and scope.
 
 ## AGENTS.md and CLAUDE.md
 

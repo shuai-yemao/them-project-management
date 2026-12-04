@@ -1,15 +1,14 @@
 ---
 name: embedded-minimal-project-builder
 description: >-
-  Create and organize a minimal embedded firmware project repository from user-provided scaffolds, chip datasheets, reference manuals, schematics, vendor examples, SDK snippets, protocol documents, and build/flash notes. Use when Codex needs to generate a complete project folder with README, AGENTS and CLAUDE guidance, changelog, documentation folders, source tree, tools, tests, build/flash/debug instructions, hardware facts, file location indexes, and Git repository initialization.
-  Especially use for AI-driven embedded projects where future AI agents will be responsible for reading evidence and writing firmware code.
+  Create and organize the product-level repository for a new embedded project using the `embedded-product-project` template by default. Use when Codex needs to map product requirements, hardware, firmware, software, mechanical, test, and tool materials into the product repository, with a local template path override and recorded source revision. Firmware source layout and the minimal buildable target belong to `embedded-project-scaffold` using `embedded_framework`.
 ---
 
 # Embedded Minimal Project Builder
 
 ## Purpose
 
-Use this skill to turn scattered embedded project materials into a clean, minimal, AI-driven firmware project repository. Produce a project that a human engineer can open and delegate to an AI coding agent. The generated repository must make it obvious where the AI should read evidence, where it should write code, how it should validate non-destructively, and which hardware actions require human confirmation.
+Use this skill to organize the product-level repository for a new embedded project. The product repository is the human-readable project home for requirements, function map, hardware, firmware, software, mechanical, FCT, and tools. Use the supplied product template as the repository base; create the minimum product documents needed for the confirmed scope. Delegate firmware layer layout and buildable firmware scaffolding to `embedded-project-scaffold`, which uses the separate `embedded_framework` source.
 
 This skill orchestrates project creation and repository hygiene. For low-level MCU extraction, build script details, or source reduction, use available companion skills rather than duplicating their full logic:
 
@@ -19,6 +18,14 @@ This skill orchestrates project creation and repository hygiene. For low-level M
 ## Workflow
 
 Before Step 1, do only the minimum intake needed to name and place the project: identify the requested project name or derive one from the chip/board/function, locate the user-provided materials, and ask only if the project root or repository identity is ambiguous.
+
+## Product Repository Template
+
+Use `https://github.com/shuai-yemao/embedded-product-project` as the default product repository template. The user may provide a local checkout instead. Before copying, inspect the chosen revision's README and directory tree; record the source URL or local path and the actual branch/commit in the project initialization record. The template's product-level groups include project management, function map, hardware, firmware, software, mechanical, FCT, and tools. Preserve the chosen revision's real paths rather than recreating a parallel generic `docs/`/`core/` tree.
+
+The product template does not replace the firmware framework. Keep product-level filing in this repository, and invoke `embedded-project-scaffold` for firmware organization/build output based on `https://github.com/shuai-yemao/embedded_framework` (or an explicit local override). Record the framework source URL or local path, branch, commit SHA, and inspection date in the firmware initialization record. Do not modify either source template.
+
+See [product template integration](references/product-template-integration.md) for source selection and path mapping.
 
 ## Operational Fast Path For Existing Projects
 
@@ -45,50 +52,19 @@ Fast-path performance budget:
 
 Use the numbered gated workflow only when creating/updating the project structure, copying source materials, generating `BUILD_FLASH_DEBUG.md`, generating project documentation, initializing Git, or repairing incomplete project handoff documents.
 
-## Step Gate Rule
+## Critical-Stage Gates
 
-Run this skill as a gated workflow. Do not move from one numbered step to the next without user confirmation.
+Use the steps below as one continuous workflow; do not pause for approval after every numbered step. Before the first project write/copy, show the chosen template source/revision, target project root, planned template-preserving path mapping, README content/change summary if it will be created or changed, and overwrite/conflict list, then obtain confirmation for that target and scope. After this approval, proceed through non-destructive organization and documentation without repeated step gates. Ask again only if a new target, an unapproved overwrite, or a material scope change appears. An existing README rewrite must be explicitly listed with its proposed content/change summary in this gate.
 
-At the end of every step, stop and report:
+Git initialization is a separate gate: before `git init`, confirm the repository root and initialization action. Hardware-affecting actions (flash, erase, option bytes, fuses, lock/security, or physical operation) require their own explicit target/action confirmation. A missing requirement or architecture decision that changes resources, layer boundaries, public interfaces, or validation method must stop at the relevant gate.
 
-- What was completed.
-- What was inferred from files.
-- What is still unclear.
-- What the next step will do.
-- Any files that will be created, copied, overwritten, or left untouched.
-
-Ask the user to confirm or supplement unclear content before continuing. If the user does not confirm, do not proceed to the next step. For file copies, overwrites, Git initialization, documentation generation, flash, debug, or any hardware-facing action during project-generation steps, confirmation is mandatory even when the agent is confident.
+At natural phase boundaries, provide a concise progress summary of completed outputs, evidence/inference, unresolved items, and next stage; this summary does not itself pause the workflow unless a gate above is reached.
 
 Exception: when the Operational Fast Path applies, the user's explicit build/compile, flash/download, or debug request is sufficient confirmation to run the corresponding project-local script without asking another question. Do not add destructive commands such as mass erase, option bytes, fuse/security, lock/unlock, or readout-protection unless the user explicitly asks for that specific action.
 
-### 1. Generate The Project Directory
+### 1. Select The Product Template And Target
 
-Create or update the requested project directory with this baseline layout unless the user explicitly gives another structure:
-
-The project directory name must not contain Chinese characters. Use ASCII letters, digits, underscores, and hyphens only. If the user provides a Chinese project name, generate a concise English directory name from the chip, board, and function, then ask the user to confirm it before creating the directory.
-
-```text
-name/
-|-- README.md
-|-- AGENTS.md
-|-- CLAUDE.md
-|-- BUILD_FLASH_DEBUG.md
-|-- CHANGELOG.md
-|-- docs/
-|   |-- datasheets/
-|   |-- schematics/
-|   |-- examples/
-|   `-- protocols/
-|-- core/
-|-- tools/
-`-- tests/
-```
-
-Generate both `AGENTS.md` for Codex and `CLAUDE.md` for Claude Code. Keep the first firmware target narrow and verifiable, such as blink, UART hello, WHOAMI/register read, JEDEC ID, or one requested peripheral transaction.
-
-Step 1 may create empty placeholder files only. Do not write formal `README.md`, `AGENTS.md`, `CLAUDE.md`, `BUILD_FLASH_DEBUG.md`, or `CHANGELOG.md` content in this step.
-
-Gate before Step 2: show the created directory tree, list any pre-existing files that were preserved, and ask the user to confirm the project structure before copying source materials.
+Resolve the default template URL or user-provided local checkout and inspect its actual README/tree at the selected revision. Derive the target directory name and path. Do not impose a generic firmware layout on the product repository. Before creating/copying files, present the template source/revision, target root, planned product-category mapping, and any conflicts/overwrites for the single confirmation gate. Do not create placeholders before that gate.
 
 ### 2. Copy Source Materials Into The Project
 
@@ -105,19 +81,21 @@ Copy input files into the correct folders. Do not move originals. Preserve origi
 
 When copying source materials, detect whether the inputs contain multiple firmware projects. Treat directories containing project/build markers such as `CMakeLists.txt`, `Makefile`, `*.uvprojx`, `*.uvproj`, `*.ewp`, `.cproject`, `platformio.ini`, `west.yml`, `sdkconfig`, or IDE project files as candidate projects.
 
-If multiple candidate projects are found, stop and ask the user to choose the main project before continuing. Do not pick the main project silently unless the user already named it explicitly. Put the selected main project under `core/` or use it as the source for the minimal `core/` firmware organization. Put all non-selected candidate projects under `docs/examples/` as reference source code, preserving their original directory names.
+If multiple candidate firmware projects are found among the provided materials, stop and ask the user to identify the main firmware project before invoking `embedded-project-scaffold`. Do not place firmware under a generic `core/` directory or choose among candidates silently. Preserve non-selected firmware examples in the corresponding existing product-template reference/example location, without modifying them.
 
-Use these placement rules:
+Place materials into the selected product template's existing categories, preserving the revision's real paths. Use these category mappings as intent rather than invented directory paths:
 
-- `docs/datasheets/`: datasheets, reference manuals, programming manuals, errata, register references.
-- `docs/schematics/`: schematics, PCB exports, BOM, pin maps, connection tables, board photos when useful.
-- `docs/examples/`: non-selected vendor examples, alternate demos, legacy projects, and reference firmware projects.
-- `docs/protocols/`: communication protocols, command sets, register command flows, frame examples.
-- `core/`: minimal firmware source, startup, linker scripts, board support, drivers, build files when the project convention keeps them with source.
-- `tools/`: build, flash, debug, serial, conversion, packaging, or verification scripts.
-- `tests/`: unit tests, host tests, hardware smoke tests, test vectors, captured logs.
+- Product goals, requirements, decisions, and project management records → template project-management category.
+- Feature decomposition and behavior flows → template function-map category.
+- Schematics, BOM, pin maps, and hardware decisions → template hardware category.
+- Firmware repository/source and framework output → template firmware category; use `embedded-project-scaffold` for `embedded_framework` layout.
+- Host applications/services and product software → template software category.
+- Mechanical/CAD and manufacturing artifacts → template mechanical category.
+- Production tests and fixtures → template FCT category.
+- Build, conversion, packaging, and verification tools → template tools category.
+- Preserve supplier manuals and vendor examples under the closest existing category, recording source/revision; do not silently move or rewrite originals.
 
-Do not write `README.md`, `AGENTS.md`, `CLAUDE.md`, or `CHANGELOG.md` in Step 2. Instead, prepare a file placement table for the Step 2 gate message. Step 4 will turn the confirmed placement table into the file location index inside the project documents.
+Do not invent a second file tree. Track the actual template destination for each material so the final project overview and formal document index can link to real files.
 
 For AI-driven projects, Step 2 must also prepare an AI coding map for the gate message. Step 4 will write and refine this map in both `AGENTS.md` and `CLAUDE.md`. This map must answer:
 
@@ -128,11 +106,11 @@ For AI-driven projects, Step 2 must also prepare an AI coding map for the gate m
 - Which copied examples are reference-only and must not overwrite the main project.
 - Which folders are currently empty but reserved for protocols, tools, and tests.
 
-Gate before Step 3: show the planned or completed file placement table, including classification, copied project path, lookup purpose, and how a future AI coding agent should use or avoid the material. Ask the user to correct misclassified files or provide missing materials before generating build, flash, and debug methods.
+Continue to Step 3 after the approved copy scope. If inspection discovers a material conflict or requested write outside the approved target/scope, pause and request the specific scope decision; otherwise report the placement table in the phase summary without creating another approval gate.
 
 ### 3. Generate Build, Flash, And Debug Method
 
-Inspect the copied main project under `core/` and any build, flash, debug, or tool notes copied into `tools/` or `docs/examples/`. Read actual files before summarizing them.
+Inspect the selected firmware project at its actual path inside the product repository and any build/flash/debug/tool notes at their template-mapped locations. Read the real project files before summarizing them. Firmware layout itself is governed by `embedded-project-scaffold` and `embedded_framework`.
 
 Use this detection protocol before writing `BUILD_FLASH_DEBUG.md`:
 
@@ -205,23 +183,23 @@ Create `BUILD_FLASH_DEBUG.md` in Chinese even if the exact local toolchain is no
 4. **Flash**: script path, exact underlying flash/download command, expected log, and tool configuration source.
 5. **Debug**: script path, exact underlying debug command or launch behavior, expected process/log behavior, and tool configuration source.
 
-Do not include an `Open Questions`, `TBD`, `Unresolved`, or similar section in `BUILD_FLASH_DEBUG.md`. Report unresolved blockers only in the step gate message, or later in `README.md`/`AGENTS.md` during Step 4 when project-wide handoff notes are generated.
+Do not include an `Open Questions`, `TBD`, `Unresolved`, or similar section in `BUILD_FLASH_DEBUG.md`. Report unresolved blockers in the relevant stage summary and in the AI-facing project handoff where they affect safe future work; do not pause at every numbered step unless a critical gate or scope decision is reached.
 
-Keep the default file under about 100 lines. Do not include raw command transcripts, exhaustive tool matrices, full marker inventories, long evidence tables, or general project hygiene issues such as repository naming. Include source file paths inline after facts only when the fact is safety-critical or likely to be questioned. If detailed traceability is needed, write it to `docs/build-flash-debug-audit.md` only after asking the user.
+Keep the default file under about 100 lines. Do not include raw command transcripts, exhaustive tool matrices, full marker inventories, long evidence tables, or general project hygiene issues such as repository naming. Include source file paths inline after facts only when the fact is safety-critical or likely to be questioned. If detailed traceability is needed, place it under the selected product template's existing tool/documentation area only after asking the user; do not assume a generic `docs/` path.
 
 Do not add mass erase, option-byte, fuse, lock/unlock, readout-protection, security, or destructive debug commands to generated scripts unless the user explicitly asks. A normal IDE-managed flash/download command is allowed in `tools/flash.ps1`.
 
-Gate before Step 4: summarize only the generated `BUILD_FLASH_DEBUG.md`, selected build command, flash/debug status, commands actually executed, commands intentionally skipped, and unresolved blockers. Do not repeat full tool-detection tables in the chat unless they changed the decision. Ask the user to confirm before writing the remaining engineering documents.
+Proceed to Step 4 after reporting build/flash/debug evidence and blockers. The original project-write confirmation covers the planned documents within its approved target and scope; pause only for newly discovered overwrites or scope changes. Flash/debug still require the separate hardware-operation gate.
 
 ### 4. Generate Engineering Documentation
 
 Before writing documentation, read `references/project-doc-contract.md`. Generate the required project documents from actual evidence, and mark unknowns clearly instead of inventing values.
 
-Step 4 is the only step that writes formal `README.md`, `AGENTS.md`, `CLAUDE.md`, and `CHANGELOG.md` content. Use the confirmed Step 2 file placement table and AI coding map, plus the Step 3 build/flash/debug result, as inputs.
+Step 4 writes or updates formal `README.md`, `AGENTS.md`, `CLAUDE.md`, and `CHANGELOG.md` within the target/scope approved before the first project write. Use the material placement map and actual build/flash/debug result as inputs. Preserve any pre-existing hand-written document unless its specific change was included in the approved scope.
 
 Required documents:
 
-- `README.md`: human-facing project brief. Explain what the project is, current firmware status, how a human should delegate coding tasks to AI, quick start, key entry points, and human-confirmation boundaries. Do not make README the AI operating manual.
+- `README.md`: reader-facing project overview. Explain project purpose and scope, main product/system components, key repository/firmware entry points, verified build entry when available, and links to detailed project documents. Keep the overview concise; do not turn it into a full directory/file listing, document registry, task log, or AI operating manual.
 - `AGENTS.md`: Codex coding manual. Treat this as the primary file future Codex agents read before writing code. Include evidence map, hardware facts, code ownership boundaries, AI coding workflow, validation strategy, forbidden actions, current unknowns, and required AI delivery format.
 - `CLAUDE.md`: Claude Code coding manual. It should mirror the core engineering facts from `AGENTS.md` while using Claude Code naming where helpful.
 - `CHANGELOG.md`: initial version entry and future format.
@@ -231,7 +209,7 @@ Generate a mandatory hardware facts table in both `AGENTS.md` and `CLAUDE.md` fo
 
 For AI-driven projects, keep this division:
 
-- `README.md`: human/operator view. Keep it concise. Include project purpose, current status, how to give AI coding tasks, quick start, key entry points, and safety gates.
+- `README.md`: reader view. Keep it concise. Include project purpose, main system components/high-level architecture, key directories and engineering entry points, verified quick-start/build entry when available, and links to detailed documents. Do not duplicate detailed AI operating instructions from `AGENTS.md`/`CLAUDE.md`.
 - `AGENTS.md` and `CLAUDE.md`: AI programmer view. Include enough context for future AI agents to locate evidence and write code without guessing.
 
 Both `AGENTS.md` and `CLAUDE.md` must include at least these sections or equivalent content:
@@ -249,7 +227,7 @@ Both `AGENTS.md` and `CLAUDE.md` must include at least these sections or equival
 
 Write all generated documentation in Chinese. Keep script code, variable names, tool commands, and paths in English or original tool spelling.
 
-Gate before Step 5: summarize the generated documents, important assumptions, TBD items, README versus AGENTS/CLAUDE division, and whether both `AGENTS.md` and `CLAUDE.md` are sufficient for future AI coding agents to locate sources, write code, and validate safely. Ask the user to confirm before Git initialization.
+Before Step 5, summarize generated documents, assumptions, unknowns, and README versus AI-instruction boundaries. Ask the user to confirm the repository root and Git initialization action; do not initialize Git until that confirmation.
 
 ### 5. Initialize Git Repository
 

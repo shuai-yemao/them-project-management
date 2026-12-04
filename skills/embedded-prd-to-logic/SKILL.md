@@ -15,6 +15,10 @@ description: >-
 
 # Embedded PRD To Application Logic
 
+## Project Workflow Integration
+
+Call this during the new-project requirements handoff after PRD inputs are confirmed, or for a scoped feature change in an existing project. The application-logic artifact remains owned by this Skill; choose its path from [project governance](../embedded-project-governance/SKILL.md) when the product template/project has a mapped requirements directory. Use the documented `docs/logic/` path only when no project-specific mapping exists, and preserve old-project directory conventions.
+
 ## Overview
 
 Convert a customer requirement into an implementation-ready **application logic** handoff document for an embedded product: user-visible behavior, application-layer state machines and event flow, module split, public API sketches, and the smallest verifiable tasks.
@@ -42,7 +46,7 @@ Run these phases in order. **Detailed procedure for each phase: `references/core
 3. **Clarify** — ask handoff setup questions, then 2–4 options per business ambiguity (≤ 4 / round)
 4. **Inspect** — run `scripts/collect_project_context.py`; read the `.ai/` boundary files
 5. **Map** — modules, state machines, public APIs, integration points; tag every conclusion with a source label
-6. **Produce** — fill `assets/implementation-logic-template.md` and save the AI-facing handoff to `docs/logic/<feature-slug>-application-logic.md`. If the user chose `md_plus_review_html`, also render `docs/logic/<feature-slug>-review.html` using `references/render-review.md`.
+6. **Produce** — fill `assets/implementation-logic-template.md` and save the AI-facing handoff to the project-governance-mapped requirements directory (fallback: `docs/logic/<feature-slug>-application-logic.md`). If the user chose `md_plus_review_html`, also render the review HTML beside the Markdown artifact using `references/render-review.md`.
 7. **Stop** — no production code unless the user explicitly asks
 
 ### Source labels (canonical — use throughout; keep stable across translations)
