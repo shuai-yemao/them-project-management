@@ -85,7 +85,7 @@ T-001 Architecture → T-002 Delivery → T-003 Hardware → T-004 Project Manag
 - Cursor UI 历史初验曾因并发输入停止；后续用户实测已确认 `/` 命令可调用，且 16:39:35—16:39:37 重载日志显示六个本地插件加载成功、0 failures。最终状态见“最终验收续记”。
 - Codex：六仓库 canonical ID 与本会话已注册 Skills 对应；未逐项触发会产生副作用的入口/出口流程。Codex 命令行为仍为原生 `$skill-id`，未修改 Codex manifest。
 - 阶段性 Review 记录：当时 Cursor 宿主实测与 Verification 基线尚未完成，结论为 blocked；后续用户实测与 Jest 修复后，最终 Gate 已通过（见本 Task 末尾）。
-- 预存工作树改动：PM 与 Workflow 仓库既有文档/Spec 改动保留；本需求没有覆盖它们。未创建提交。
+- 预存工作树改动：PM 与 Workflow 仓库既有文档/Spec 改动保留；本需求没有覆盖它们；本任务提交/推送记录见文末。
 ## Cursor 本地插件同步（2026-12-04）
 
 - 发现当前 Cursor 原安装副本来自 `C:\Users\shuaitan2\.cursor\plugins\local`，其中 Architecture/PM/Verification/Workflow 为旧内容，Delivery 仍是旧 `them-devops`，缺少 Hardware。
@@ -129,6 +129,20 @@ T-001 Architecture → T-002 Delivery → T-003 Hardware → T-004 Project Manag
 - Spec A-02/A-03/A-06：用户确认 Cursor `/` 与 Codex Skills 均可用，并已核验宿主参数透传；Cursor CLI 3.32.25，Codex Desktop package 26.1123.13983.0。Cursor 插件日志显示六插件 loaded、0 failures。宿主调用与参数结果按用户实测记录。
 - Spec A-04：命令是单 Skill 短路由，未复制 Skill 正文。
 - Spec A-05：六仓库 validate、可用 manifest/link 检查通过；Delivery、Project Management、Verification、Workflow 测试通过；Architecture 与 Hardware 无 npm test 脚本。Verification 修正断言后为 5/5 suites、14/14 tests。
-- Spec A-07：六仓库差异复核仅包含本需求命令、Cursor manifest、README 和 Verification 测试断言；PM、Workflow 预存改动保留，未创建提交。
+- Spec A-07：六仓库差异复核仅包含本需求命令、Cursor manifest、README 和 Verification 测试断言；PM、Workflow 预存改动保留；提交号见最终推送记录。
 - Final Quality Gate：没有 C/C++ 固件源码、API、硬件资源或构建目标变更；Cppcheck、MISRA、Map、Unity、板级与产品 SOLID 门禁不适用。命令/manifest 单一职责、Skill 路径、参数保留和 `git diff --check` 通过。
 - Final Review 与 `tools-quality final-gate`：`通过`。无范围外变更或未解决验收项；Task T-007 完成。
+
+
+## 远端推送记录（2026-12-04）
+
+本需求已推送至各仓库 GitHub `public/develop`。推送命令均成功；GitHub 分支读取结果与本地提交 SHA 完全一致。
+
+| 仓库 | 提交 |
+|---|---|
+| them-architecture | `477836768ba92dd254ce0ce64c56c117cbfd74f2` |
+| them-delivery | `c532c1253d0636ef313f3c8446bd4b876acd43f0` |
+| them-hardware | `a0ecaa9a598f34d8e1ac3f65f4cfc28c8716620` |
+| them-project-management | `c6ae092d7ed3441426ee80bbfc8e3f6a761d5043` |
+| them-verification | `cb2eb9e28b1a5a5342dfe8391e85d32299c01241` |
+| them-workflow | `018b8901c39075ad2b9b51976bb71497c5408f58` |

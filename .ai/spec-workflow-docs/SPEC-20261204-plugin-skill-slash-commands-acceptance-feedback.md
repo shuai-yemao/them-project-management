@@ -5,7 +5,7 @@
 关联 Spec：`.ai/spec-workflow-docs/SPEC-20261204-plugin-skill-slash-commands.md`，`REQ-PLUGIN-COMMANDS-001`，v0.3\
 关联 Plan：`00_Docs/04_需求文档/plan-REQ-PLUGIN-COMMANDS-001.md`，v0.1（approved）\
 关联 Task：`T-001`—`T-007`\
-交付版本：六仓库仍在实施前基线分支/SHA；未创建提交\
+交付版本：六仓库提交已推送到 GitHub `public/develop`；提交号见反馈末尾推送记录。\
 时间：2026-12-04（Asia/Shanghai）；未记录开始精确时间，不计算总用时
 
 ## 目标与交付摘要
@@ -37,7 +37,7 @@
 | A-04 入口短且不复制 Skill | 通过（内容审查） | 命令仅要求加载对应 canonical Skill 与引用资产，保留用户请求。 | 无。 |
 | A-05 原有检查通过 | 通过（适用检查） | 六仓库 validate、可用 manifest/link 检查通过；Delivery、Project Management、Verification、Workflow 测试通过。Verification 为 5/5 suites、14/14 tests。Architecture、Hardware 无 npm test 脚本。 | 无适用的额外测试脚本。 |
 | A-06 Codex 显式调用 | 通过（用户报告） | 用户确认 Codex 可以使用 Skills；README 与 canonical ID 静态映射一致。 | 未记录 Codex 版本及具体 `$skill-id` 抽查项。 |
-| A-07 保留原工作树并可审查 | 通过（工作树静态核对） | 六个目标目录仅见本任务命令/manifest/README 改动；PM/Workflow 原有改动保留。 | 无提交；通过各仓库 git diff/status 审阅。 |
+| A-07 保留原工作树并可审查 | 通过（工作树静态核对） | 六个目标目录仅见本任务命令/manifest/README 改动；PM/Workflow 原有改动保留。 | 已推送到各仓库 `public/develop`；预存 Workflow 改动未提交。 |
 
 Final Review 与 `tools-quality final-gate`：通过。Codex 与 Cursor 可用性及参数透传按用户实测确认；静态映射和适用仓库验证通过。固件构建、Cppcheck/MISRA/Map/Unity/板级检查对本次无 C/C++ 源码变更不适用。
 
@@ -93,4 +93,9 @@ Final Review 与 `tools-quality final-gate`：通过。Codex 与 Cursor 可用�
 - Spec A-01 至 A-07 已逐项复核并通过。Cursor CLI 3.32.25；Codex Desktop package 26.1123.13983.0；用户确认两端 Skills 可调用并已核验参数透传。Cursor 最新重载日志显示六个目标本地插件 loaded、0 failures；去重后 96 个 Skill ID、0 重复。
 - Verification 原有 Jest 断言已由 6 修正为 7，匹配当前 `skill-map.json` 中七个 canonical Skill；全量 Jest 5/5 suites、14/14 tests 通过。`validate`、`validate:manifests`、`validate:links` 均通过。
 - Final Review 与 `tools-quality final-gate`：通过。无 C/C++ 固件源代码或构建目标变更；Cppcheck、MISRA、Map、Unity、板级与产品 SOLID 检查不适用。`git diff --check` 通过（仅有换行符风格提示）。
-- Task T-007 完成。未创建提交，所有插件仓库工作树改动保留以供审查。
+- Task T-007 完成。本需求已推送至六仓库 `public/develop`；Workflow 的既有无关文档仍保留在本地、未提交。
+
+
+## GitHub 推送记录（2026-12-04）
+
+六个仓库的需求提交均已推送到 `public/develop`，远端 SHA 经 GitHub 分支读取核对与本地一致：Architecture `477836768ba92dd254ce0ce64c56c117cbfd74f2`；Delivery `c532c1253d0636ef313f3c8446bd4b876acd43f0`；Hardware `a0ecaa9a598f34d8e1ac3f65f4cfc28c8716620`；Project Management `c6ae092d7ed3441426ee80bbfc8e3f6a761d5043`；Verification `cb2eb9e28b1a5a5342dfe8391e85d32299c01241`；Workflow `018b8901c39075ad2b9b51976bb71497c5408f58`。PM 随后另有一笔仅更新推送记录的提交。Workflow 仓库预存的 `task.md` 与 2026-12-03 feedback 文件保持未提交。
