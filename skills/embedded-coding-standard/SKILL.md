@@ -61,3 +61,18 @@ description: >-
 - 调用示例：[references/prompt-examples.md](references/prompt-examples.md)
 - 脚本：`scripts/prepare-diff.sh`（diff 预检）、`scripts/init-standard.sh`（生成工程规范）
 - 安装与调用：[README.md](README.md)
+
+
+## 增量项目规范扩展：原 tools-quality 基线
+
+本节只补充项目规范生成和维护约束，不删改本 Skill 的既有规则、路由、检查流程或边界。
+
+- 新项目初始化时，生成的 .ai/coding-standard.md 必须同时包含本模板原文和模板末尾独立的 tools-quality 扩展全文，成为下游 Skills 可直接读取的项目规范。
+- 旧项目存在 .ai/coding-standard.md 时，不得覆盖、重排或改写已有内容；只在缺少对应扩展时，将模板扩展作为新的附录追加。追加前应核对来源、项目适用范围和重复情况。
+- 规范扩展须保留来源标识：tools-quality style-profile 1.0.0 与 quality-format-check 1.0.0；项目规范正文须包含规则，不得只留下插件私有文件链接。
+- 项目现有配置或历史基线与扩展冲突时，分别记录证据和冲突，不得静默删改原规范或将模板建议写成项目事实。
+- 其他生成文件的 Skills 只读取项目 .ai/coding-standard.md 并执行适用条款；不要求它们实现、复制或定位本 Skill 的私有资源。
+- 新增规范示例及本次涉及的 C 示例每行最多 80 列；Doxygen @tag 相对星号缩进 4 个空格；同一连续代码组内的行尾注释同时对齐 /* 起始列和 */ 结束列，空行或分组边界后重新对齐。
+- 初始化脚本已有目标不覆盖的保护行为保持不变；不借本扩展改动脚本、消费者、格式化配置或固件文件。
+
+实施时将 tools-quality 来源正文作为单独附录追加到模板；对旧项目追加时只新增该附录，不重写已有项目规则。
