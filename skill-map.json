@@ -20,6 +20,12 @@
       "projectionPath": "skills/embedded-project-governance"
     },
     {
+      "id": "embedded-project-plan",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-project-plan",
+      "projectionPath": "skills/embedded-project-plan"
+    },
+    {
       "id": "embedded-change-report",
       "kind": "canonical",
       "sourcePath": "skills/embedded-change-report",
@@ -72,6 +78,18 @@
       "kind": "canonical",
       "sourcePath": "skills/embedded-project-scaffold",
       "projectionPath": "skills/embedded-project-scaffold"
+    },
+    {
+      "id": "embedded-software-requirements",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-software-requirements",
+      "projectionPath": "skills/embedded-software-requirements"
+    },
+    {
+      "id": "embedded-user-manual",
+      "kind": "canonical",
+      "sourcePath": "skills/embedded-user-manual",
+      "projectionPath": "skills/embedded-user-manual"
     },
     {
       "id": "mrd-to-prd",

@@ -1,6 +1,6 @@
 # THEM Project Management
 
-THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 13 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
+THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 16 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
 
 ## 项目模式
 
@@ -15,6 +15,7 @@ THEM Project Management 为嵌入式产品与固件项目提供项目流程、�
 - **文档治理**：定义项目文档类型、格式、来源、索引与生命周期；审查 README 是否适合作为读者入口。
 - **团队与代码规范**：维护共享项目状态、AI 编辑边界、编码/注释规范、接手报告和变更报告。
 - **需求与工程设计**：支持 MRD/PRD、应用逻辑、软硬件架构规划、最小固件工程构建及模板接入。
+- **项目文档正文**：支持项目计划、软件需求规格（SRS）和合并用户/运维内容的用户手册；适用性、路径和索引由 Governance 管理。
 - **旧数据清理**：Governance 提供单项目 Doc Context 清理 CLI，默认 dry-run；详细调用方式与安全前提见[清理契约](skills/embedded-project-governance/references/legacy-context-cleanup.md)。
 
 ## 仓库结构

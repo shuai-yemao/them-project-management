@@ -21,11 +21,11 @@ describe('Project Management independent plugin package', () => {
     expect(descriptions.join('\n')).not.toMatch(/document context|workflow-document-context|Doc Context/i);
   });
 
-  test('local validator closes the thirteen Skill sources and link graph', () => {
+  test('local validator closes the sixteen Skill sources and link graph', () => {
     const { validateProjectManagementPlugin } = require('../scripts/validate');
     const result = validateProjectManagementPlugin();
     expect(result.valid).toBe(true);
-    expect(result.skillCount).toBe(13);
+    expect(result.skillCount).toBe(16);
     expect(result.missingSkills).toHaveLength(0);
     expect(result.linkErrors).toBe(0);
     expect(result.sharedFileCount).toBe(0);
