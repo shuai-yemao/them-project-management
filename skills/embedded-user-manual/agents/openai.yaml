@@ -1,0 +1,4 @@
+interface:
+  display_name: "用户手册"
+  short_description: "编写合并用户操作与必要运维内容的产品手册。"
+  default_prompt: "使用 $embedded-user-manual 根据已确认产品资料编写或更新一份用户手册，覆盖适用的部署、维护和恢复内容，并链接工程 Runbook。"

@@ -14,6 +14,15 @@ This skill can produce architecture diagnosis, candidate options, target archite
 
 ## Workflow
 
+### Formal Software/Firmware Design Documents
+
+When the user requests a project-level formal architecture/design deliverable:
+
+- Keep the deliverable scoped to software/firmware architecture. Hardware architecture and hardware design remain separate documents owned by the relevant `them-hardware` Skill; do not combine both bodies into one design document.
+- Use `embedded-project-governance` to resolve the authoritative document path and register the design document. Preserve the existing project’s location, naming, language, and style; do not create a parallel document tree.
+- Identify the source PRD/SRS document IDs and versions. Trace relevant design decisions/modules/interfaces to SRS requirement IDs when an SRS exists. If it does not, cite the available PRD/source and mark missing SRS traceability as pending; do not invent requirement IDs or copy requirements wholesale.
+- Keep existing architecture choice and project-write confirmation gates. This contract does not change the structure of `references/output-templates.md`; add trace links in the formal deliverable where applicable.
+
 ### 1. Gather Context
 
 Inspect the project when a path or workspace is available. Do not ask for details that can be discovered locally.
