@@ -1,14 +1,15 @@
 {
-  "id": "mcu-workbench-project-management",
-  "version": "1.0.0",
+  "id": "them-project-management",
+  "version": "1.1.0",
   "capabilities": [
     {
       "id": "project-management",
-      "ownerPlugin": "mcu-workbench-project-management",
+      "ownerPlugin": "them-project-management",
       "version": "1.0.0",
       "permissions": [
         "team-sync",
-        "document-context"
+        "project-workflow",
+        "project-governance"
       ]
     }
   ],
@@ -18,5 +19,5 @@
     "dispose": "dispose-project-management"
   },
   "name": "THEM Project Management",
-  "description": "Embedded team synchronization and project document context."
+  "description": "Embedded project workflows, document governance and team coordination."
 }

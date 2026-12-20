@@ -1,0 +1,4 @@
+interface:
+  display_name: "软件需求规格"
+  short_description: "把 PRD 分解为可追踪、可验证的软件需求。"
+  default_prompt: "使用 $embedded-software-requirements 根据已确认的 PRD 编写或更新独立 SRS，并保留 PRD、设计和验证条目之间的追溯。"
