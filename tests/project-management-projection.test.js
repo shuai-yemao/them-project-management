@@ -9,7 +9,7 @@ describe('Project Management protected Skill projections', () => {
   beforeEach(() => { projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'project-management-projection-')); });
   afterEach(() => { fs.rmSync(projectRoot, { recursive: true, force: true }); });
 
-  test('projects both local Skills, writes an owner marker and stays idempotent', () => {
+  test('projects the registered local Skills, writes an owner marker and stays idempotent', () => {
     const first = syncSkillProjections({ projectRoot });
     expect(first.status).toBe('created');
     expect(first.fileCount).toBeGreaterThan(2);
