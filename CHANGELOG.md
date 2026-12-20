@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.1.1 · 2026-12-20
+
+- 337b8a32 fix(devops): verify the exact bot PR check and dispatch publication after main CI
+
 ## 1.1.0 · 2026-12-20
 
 - e1bb3ec6 feat(devops): automate protected releases with short-lived Actions credentials
