@@ -1,5 +1,7 @@
 # THEM Project Management
 
+**当前版本 1.0.0** · [自动发布与恢复](docs/release.md)
+
 THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 16 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
 
 ## 项目模式
