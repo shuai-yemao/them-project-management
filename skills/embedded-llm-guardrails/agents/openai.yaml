@@ -1,0 +1,4 @@
+interface:
+  display_name: "已有工程修改约束"
+  short_description: "识别工程已有约束、不可改动区域和回归风险。"
+  default_prompt: "使用 $embedded-llm-guardrails 识别工程已有约束、不可改动区域和回归风险，指出所需输入和待核实项。"

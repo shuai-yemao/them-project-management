@@ -1,4 +1,4 @@
 interface:
-  display_name: "Embedded PRD To Dev Handoff"
-  short_description: "Convert an embedded PRD into a saved development handoff document"
-  default_prompt: "Use $embedded-prd-to-logic to convert this PRD into a saved firmware development handoff document for the current embedded project."
+  display_name: "开发需求交接"
+  short_description: "把产品需求整理成开发逻辑、接口和待确认项。"
+  default_prompt: "使用 $embedded-prd-to-logic 把产品需求整理成开发逻辑、接口和待确认项，指出所需输入和待核实项。"
