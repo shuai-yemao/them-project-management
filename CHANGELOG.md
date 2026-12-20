@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.2.0 · 2026-12-20
+
+- 1fde06bf feat(codex): add THEM project-management branding, Chinese prompts and skill guides
+
 ## 1.1.1 · 2026-12-20
 
 - 337b8a32 fix(devops): verify the exact bot PR check and dispatch publication after main CI

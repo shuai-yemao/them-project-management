@@ -1,0 +1,24 @@
+# THEM Project Management 技能清单
+
+共 16 个注册入口。点击名称可读到输入要求、操作边界和输出格式。优先从 [embedded-project-intake](../skills/embedded-project-intake/SKILL.md) 试用。
+
+| 名称 | ID | 适用场景 |
+|---|---|---|
+| [嵌入式团队同步](../skills/embedded-team-sync/SKILL.md) | `embedded-team-sync` | 同步嵌入式团队规则和项目状态 |
+| [项目流程导航](../skills/embedded-project-workflow/SKILL.md) | `embedded-project-workflow` | 根据项目现状选择新建、接手或迭代的下一步。 |
+| [项目文档治理](../skills/embedded-project-governance/SKILL.md) | `embedded-project-governance` | 核对项目状态、任务记录和文档归属。 |
+| [项目计划书](../skills/embedded-project-plan/SKILL.md) | `embedded-project-plan` | 编写或更新项目目标、范围、里程碑和风险基线。 |
+| [嵌入式变更报告](../skills/embedded-change-report/SKILL.md) | `embedded-change-report` | 生成可追溯的嵌入式固件变更报告。 |
+| [已有工程修改约束](../skills/embedded-llm-guardrails/SKILL.md) | `embedded-llm-guardrails` | 识别工程已有约束、不可改动区域和回归风险。 |
+| [已有项目接手](../skills/embedded-project-intake/SKILL.md) | `embedded-project-intake` | 列出可选业务路径，按选定范围梳理调用链和验证依据。 |
+| [市场 MRD 分析师](../skills/market-mrd-analyst/SKILL.md) | `market-mrd-analyst` | 用实时证据和机会点对齐生成 MRD |
+| [固件架构规划](../skills/embedded-architecture-planner/SKILL.md) | `embedded-architecture-planner` | 从需求和代码提取模块边界、资源预算和接口。 |
+| [嵌入式编码规范](../skills/embedded-coding-standard/SKILL.md) | `embedded-coding-standard` | 核对 C/C++ 代码与工程规范，区分自研和第三方代码。 |
+| [最小工程搭建](../skills/embedded-minimal-project-builder/SKILL.md) | `embedded-minimal-project-builder` | 从目标芯片和工具链约束规划最小固件工程。 |
+| [开发需求交接](../skills/embedded-prd-to-logic/SKILL.md) | `embedded-prd-to-logic` | 把产品需求整理成开发逻辑、接口和待确认项。 |
+| [嵌入式工程脚手架](../skills/embedded-project-scaffold/SKILL.md) | `embedded-project-scaffold` | 基于厂商手册和示例创建最小嵌入式工程。 |
+| [软件需求规格](../skills/embedded-software-requirements/SKILL.md) | `embedded-software-requirements` | 把 PRD 分解为可追踪、可验证的软件需求。 |
+| [用户手册](../skills/embedded-user-manual/SKILL.md) | `embedded-user-manual` | 编写合并用户操作与必要运维内容的产品手册。 |
+| [MRD 转 PRD](../skills/mrd-to-prd/SKILL.md) | `mrd-to-prd` | 根据 MRD 生成并保存中文 PRD。 |
+
+[快速上手](getting-started.md) · [旧入口对照](migration.md)
