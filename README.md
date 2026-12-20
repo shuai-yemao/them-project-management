@@ -2,6 +2,46 @@
 
 **当前版本 1.1.1** · [自动发布与恢复](docs/release.md)
 
+接手嵌入式项目，整理需求、里程碑和交接文档。
+
+[安装](docs/installation.md) · [快速上手](docs/getting-started.md) · [技能清单](docs/skills.md) · [迁移](docs/migration.md) · [排障](docs/troubleshooting.md) · [开发](docs/development.md) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)
+
+![功能示意 · 接手已有固件项目](assets/previews/project-management.png)
+
+新项目从产品需求整理软件范围、阶段目标与验收条件。接手已有工程时，先核对目录、构建说明和项目文档，再列出未决事项、负责人及下一步。支持文档治理、团队同步和变更报告。
+
+## 在 Codex 中安装
+
+首次添加正式市场，只需运行一次。已有旧版请先看[迁移表](docs/migration.md)。
+
+```sh
+codex plugin marketplace add shuai-yemao/them-project-management --ref main
+```
+
+在「插件 → 浏览目录」搜索 **THEM Project Management**，确认开发者 TNSH，选择「安装插件」。新建会话，选择该插件并试试下面的请求。
+
+> 只读接手这个工程，列出当前目标、可用构建入口和最需要核实的三个问题。
+
+交接清单按已核实、待确认和下一步分组。每个里程碑列出交付物及验收依据。
+
+[查看 16 个技能及适用场景](docs/skills.md) · [更多示例](docs/getting-started.md)
+
+## 依赖与协作
+
+以下组合由你按任务选择，不会自动安装其他插件。
+
+| 任务 | 插件 | 能力依据 | 使用条件或缺少时的处理 |
+|---|---|---|---|
+| 接手已有固件项目 | 本插件可独立使用 | [embedded-project-intake](skills/embedded-project-intake/SKILL.md) | 接手工程需要可读的项目文件。生成报告或同步文档前确认写入范围，缺少资料时保留待核实项。 |
+| 逐项澄清高风险需求 | [THEM Workflow](https://github.com/shuai-yemao/them-workflow#readme)（可选） | [workflow-requirements-challenge](https://github.com/shuai-yemao/them-workflow/blob/main/skills/workflow-requirements-challenge/SKILL.md) | 保留待决问题与决策人，手工确认范围 |
+| 把验收条件转成系统测试 | [THEM Verification](https://github.com/shuai-yemao/them-verification#readme)（可选） | [embedded-test-documentation](https://github.com/shuai-yemao/them-verification/blob/main/skills/embedded-test-documentation/SKILL.md) | 手工维护需求与用例对照表 |
+
+## 更新与常见问题
+
+**如何更新？** 在「插件 → 市场」找到 THEM Project Management，点击「升级」，新建会话核对版本和技能。
+
+**为何仍看到旧版？** 先核对市场是否固定在 develop，再检查是否选中了旧插件。参考[安装排障](docs/troubleshooting.md)。
+
 THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 16 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
 
 ## 项目模式
@@ -30,14 +70,7 @@ THEM Project Management 为嵌入式产品与固件项目提供项目流程、�
 | `skill-map.json` | 本插件 Skill ID、canonical source 与 projection 路径 |
 | `plugin.json`、`descriptor.json`、`.codex-plugin/`、`.cursor-plugin/` | 插件与宿主注册信息 |
 
-## 安装
-
-Codex：
-
-```sh
-codex plugin marketplace add shuai-yemao/them-project-management
-codex plugin add them-project-management@them-project-management
-```
+## Cursor 安装
 
 Cursor 本地安装：
 
@@ -69,8 +102,8 @@ npm run sync:skills -- --project-root /absolute/path/to/project
 
 MIT，见 [LICENSE](LICENSE)。
 
-## Core Skill commands
+## 常用命令
 
-Cursor: /use-pm-embedded-project-workflow, /use-pm-embedded-project-intake, /use-pm-embedded-project-scaffold, /use-pm-embedded-change-report, /use-pm-embedded-team-sync
+Cursor 命令 /use-pm-embedded-project-workflow, /use-pm-embedded-project-intake, /use-pm-embedded-project-scaffold, /use-pm-embedded-change-report, /use-pm-embedded-team-sync
 
-Codex: invoke $embedded-project-workflow, $embedded-project-intake, $embedded-project-scaffold, $embedded-change-report, $embedded-team-sync
+Codex 可直接调用 $embedded-project-workflow, $embedded-project-intake, $embedded-project-scaffold, $embedded-change-report, $embedded-team-sync

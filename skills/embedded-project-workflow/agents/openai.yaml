@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目流程导航"
+  short_description: "根据项目现状选择新建、接手或迭代的下一步。"
+  default_prompt: "使用 $embedded-project-workflow 根据项目现状选择新建、接手或迭代的下一步，指出所需输入和待核实项。"

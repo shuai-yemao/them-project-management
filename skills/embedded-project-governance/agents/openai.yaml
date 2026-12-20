@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目文档治理"
+  short_description: "核对项目状态、任务记录和文档归属。"
+  default_prompt: "使用 $embedded-project-governance 核对项目状态、任务记录和文档归属，指出所需输入和待核实项。"
