@@ -9,8 +9,8 @@ Git 只记录和组织变更；它不替代构建、静态检查、主机测试�
 | 必要注释、公开 API Doxygen、格式 | Project Management `embedded-coding-standard` | 本地规范、检查命令、工具版本与报告 |
 | Cppcheck、clang-tidy、MISRA | Verification `static-analysis` | 静态分析配置、告警和复检证据 |
 | 一般缺陷与设计风险 | Verification `embedded-bug-hunter` | 审查范围、缺陷证据与风险 |
-| CMake、Keil、IAR、ESP-IDF、PlatformIO、工具链或构建产物 | `build-preflight` 与对应 `build-*` | 配置、实际命令、产物路径和构建结果 |
-| 版本、标签、固件包、OTA、发布记录 | `release-version-management`、`release-ota-package`、`release-ota-recovery` | 版本兼容、签名/包、回滚与发布验证 |
+| CMake、Keil、IAR、ESP-IDF、PlatformIO、工具链或构建产物 | THEM Delivery 的 `build-preflight` 与对应 `build-*` | 配置、实际命令、产物路径和构建结果 |
+| 版本、标签、固件包、OTA、发布记录 | THEM Architecture 的 `service_ota` | 固件内下载、校验、跳转、回滚与发布验证 |
 
 ## 证据边界
 

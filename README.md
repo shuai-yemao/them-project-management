@@ -56,7 +56,8 @@ THEM Project Management 为嵌入式产品与固件项目提供项目流程、�
 - **项目流程**：识别新旧项目模式，组织阶段顺序、输入输出、交接 Skills 和关键确认门禁。
 - **文档治理**：定义项目文档类型、格式、来源、索引与生命周期；审查 README 是否适合作为读者入口。
 - **团队与代码规范**：维护共享项目状态、AI 编辑边界、编码/注释规范、接手报告和变更报告。
-- **需求与工程设计**：支持 MRD/PRD、应用逻辑、软硬件架构规划、最小固件工程构建及模板接入。
+- **需求与工程设计**：支持 MRD/PRD、应用逻辑和产品仓库模板接入。固件架构规划与最小固件脚手架由 THEM Architecture 承担。
+- **Git 仓库操作**：提供仓库审计、分支与 worktree、变更提交、集成、远端同步、标签和受控恢复。
 - **项目文档正文**：支持项目计划、软件需求规格（SRS）和合并用户/运维内容的用户手册；适用性、路径和索引由 Governance 管理。
 - **旧数据清理**：Governance 提供单项目 Doc Context 清理 CLI，默认 dry-run；详细调用方式与安全前提见[清理契约](skills/embedded-project-governance/references/legacy-context-cleanup.md)。
 
