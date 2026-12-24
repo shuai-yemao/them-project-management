@@ -21,7 +21,7 @@ description: >-
 ## 边界
 
 - `mrd-to-prd` 负责产品/用户层 PRD；本 Skill 负责软件需求规格。两份文档分别编号、版本化和维护，SRS 追踪 PRD，不复制 PRD 正文。
-- `embedded-prd-to-logic` 负责应用逻辑交接；`embedded-architecture-planner` 负责软件/固件设计；them-verification 负责测试计划、用例和报告正文。本 Skill 只链接这些条目，不代写其正文。
+- `embedded-prd-to-logic` 负责应用逻辑交接；THEM Architecture 的 `embedded-architecture-planner` 负责软件/固件设计；them-verification 负责测试计划、用例和报告正文。本 Skill 只链接这些条目，不代写其正文。
 - 不在 SRS 中决定未经批准的架构、器件、算法或实现方案；将未决约束列为待确认。
 - 资料不足时可形成草稿；不得将假设标为批准需求，也不得把未执行验证写成通过。
 

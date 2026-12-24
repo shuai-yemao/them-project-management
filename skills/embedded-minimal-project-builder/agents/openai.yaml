@@ -1,4 +1,4 @@
 interface:
   display_name: "最小工程搭建"
-  short_description: "从目标芯片和工具链约束规划最小固件工程。"
-  default_prompt: "使用 $embedded-minimal-project-builder 从目标芯片和工具链约束规划最小固件工程，指出所需输入和待核实项。"
+  short_description: "组织新产品的产品级仓库，固件脚手架交给 Architecture。"
+  default_prompt: "使用 $embedded-minimal-project-builder 组织新产品的产品级仓库，指出所需输入和待核实项；固件脚手架交给 THEM Architecture。"

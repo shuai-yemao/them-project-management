@@ -1,19 +1,19 @@
 ---
 name: embedded-minimal-project-builder
 description: >-
-  Create and organize the product-level repository for a new embedded project using the `embedded-product-project` template by default. Use when Codex needs to map product requirements, hardware, firmware, software, mechanical, test, and tool materials into the product repository, with a local template path override and recorded source revision. Firmware source layout and the minimal buildable target belong to `embedded-project-scaffold` using `embedded_framework`.
+  Create and organize the product-level repository for a new embedded project using the `embedded-product-project` template by default. Use when Codex needs to map product requirements, hardware, firmware, software, mechanical, test, and tool materials into the product repository, with a local template path override and recorded source revision. Firmware source layout and the minimal buildable target belong to THEM Architecture `embedded-project-scaffold` using `embedded_framework`.
 ---
 
 # Embedded Minimal Project Builder
 
 ## Purpose
 
-Use this skill to organize the product-level repository for a new embedded project. The product repository is the human-readable project home for requirements, function map, hardware, firmware, software, mechanical, FCT, and tools. Use the supplied product template as the repository base; create the minimum product documents needed for the confirmed scope. Delegate firmware layer layout and buildable firmware scaffolding to `embedded-project-scaffold`, which uses the separate `embedded_framework` source.
+Use this skill to organize the product-level repository for a new embedded project. The product repository is the human-readable project home for requirements, function map, hardware, firmware, software, mechanical, FCT, and tools. Use the supplied product template as the repository base; create the minimum product documents needed for the confirmed scope. Delegate firmware layer layout and buildable firmware scaffolding to THEM Architecture `embedded-project-scaffold`, which uses the separate `embedded_framework` source.
 
 This skill orchestrates project creation and repository hygiene. For low-level MCU extraction, build script details, or source reduction, use available companion skills rather than duplicating their full logic:
 
 - Use `$chip-driver-manual` when extracting register, timing, protocol, pin, electrical, or initialization facts from chip manuals.
-- Use `$embedded-project-scaffold` when generating or reducing startup code, linker scripts, HAL/LL files, drivers, board support, or a minimal buildable firmware target.
+- Use THEM Architecture `$embedded-project-scaffold` when generating or reducing startup code, linker scripts, HAL/LL files, drivers, board support, or a minimal buildable firmware target.
 
 ## Workflow
 
@@ -23,7 +23,7 @@ Before Step 1, do only the minimum intake needed to name and place the project: 
 
 Use `https://github.com/shuai-yemao/embedded-product-project` as the default product repository template. The user may provide a local checkout instead. Before copying, inspect the chosen revision's README and directory tree; record the source URL or local path and the actual branch/commit in the project initialization record. The template's product-level groups include project management, function map, hardware, firmware, software, mechanical, FCT, and tools. Preserve the chosen revision's real paths rather than recreating a parallel generic `docs/`/`core/` tree.
 
-The product template does not replace the firmware framework. Keep product-level filing in this repository, and invoke `embedded-project-scaffold` for firmware organization/build output based on `https://github.com/shuai-yemao/embedded_framework` (or an explicit local override). Record the framework source URL or local path, branch, commit SHA, and inspection date in the firmware initialization record. Do not modify either source template.
+The product template does not replace the firmware framework. Keep product-level filing in this repository, and invoke THEM Architecture `embedded-project-scaffold` for firmware organization/build output based on `https://github.com/shuai-yemao/embedded_framework` (or an explicit local override). Record the framework source URL or local path, branch, commit SHA, and inspection date in the firmware initialization record. Do not modify either source template.
 
 See [product template integration](references/product-template-integration.md) for source selection and path mapping.
 
@@ -81,14 +81,14 @@ Copy input files into the correct folders. Do not move originals. Preserve origi
 
 When copying source materials, detect whether the inputs contain multiple firmware projects. Treat directories containing project/build markers such as `CMakeLists.txt`, `Makefile`, `*.uvprojx`, `*.uvproj`, `*.ewp`, `.cproject`, `platformio.ini`, `west.yml`, `sdkconfig`, or IDE project files as candidate projects.
 
-If multiple candidate firmware projects are found among the provided materials, stop and ask the user to identify the main firmware project before invoking `embedded-project-scaffold`. Do not place firmware under a generic `core/` directory or choose among candidates silently. Preserve non-selected firmware examples in the corresponding existing product-template reference/example location, without modifying them.
+If multiple candidate firmware projects are found among the provided materials, stop and ask the user to identify the main firmware project before invoking THEM Architecture `embedded-project-scaffold`. Do not place firmware under a generic `core/` directory or choose among candidates silently. Preserve non-selected firmware examples in the corresponding existing product-template reference/example location, without modifying them.
 
 Place materials into the selected product template's existing categories, preserving the revision's real paths. Use these category mappings as intent rather than invented directory paths:
 
 - Product goals, requirements, decisions, and project management records → template project-management category.
 - Feature decomposition and behavior flows → template function-map category.
 - Schematics, BOM, pin maps, and hardware decisions → template hardware category.
-- Firmware repository/source and framework output → template firmware category; use `embedded-project-scaffold` for `embedded_framework` layout.
+- Firmware repository/source and framework output → template firmware category; use THEM Architecture `embedded-project-scaffold` for `embedded_framework` layout.
 - Host applications/services and product software → template software category.
 - Mechanical/CAD and manufacturing artifacts → template mechanical category.
 - Production tests and fixtures → template FCT category.
@@ -110,7 +110,7 @@ Continue to Step 3 after the approved copy scope. If inspection discovers a mate
 
 ### 3. Generate Build, Flash, And Debug Method
 
-Inspect the selected firmware project at its actual path inside the product repository and any build/flash/debug/tool notes at their template-mapped locations. Read the real project files before summarizing them. Firmware layout itself is governed by `embedded-project-scaffold` and `embedded_framework`.
+Inspect the selected firmware project at its actual path inside the product repository and any build/flash/debug/tool notes at their template-mapped locations. Read the real project files before summarizing them. Firmware layout itself is governed by THEM Architecture `embedded-project-scaffold` and `embedded_framework`.
 
 Use this detection protocol before writing `BUILD_FLASH_DEBUG.md`:
 

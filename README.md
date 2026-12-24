@@ -1,6 +1,6 @@
 # THEM Project Management
 
-**当前版本 1.2.0** · [自动发布与恢复](docs/release.md)
+**当前版本 1.3.0** · [自动发布与恢复](docs/release.md)
 
 接手嵌入式项目，整理需求、里程碑和交接文档。
 
@@ -24,7 +24,7 @@ codex plugin marketplace add shuai-yemao/them-project-management --ref main
 
 交接清单按已核实、待确认和下一步分组。每个里程碑列出交付物及验收依据。
 
-[查看 16 个技能及适用场景](docs/skills.md) · [更多示例](docs/getting-started.md)
+[查看 21 个技能及适用场景](docs/skills.md) · [更多示例](docs/getting-started.md)
 
 ## 依赖与协作
 
@@ -42,7 +42,7 @@ codex plugin marketplace add shuai-yemao/them-project-management --ref main
 
 **为何仍看到旧版？** 先核对市场是否固定在 develop，再检查是否选中了旧插件。参考[安装排障](docs/troubleshooting.md)。
 
-THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 16 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
+THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 21 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
 
 ## 项目模式
 
@@ -56,7 +56,8 @@ THEM Project Management 为嵌入式产品与固件项目提供项目流程、�
 - **项目流程**：识别新旧项目模式，组织阶段顺序、输入输出、交接 Skills 和关键确认门禁。
 - **文档治理**：定义项目文档类型、格式、来源、索引与生命周期；审查 README 是否适合作为读者入口。
 - **团队与代码规范**：维护共享项目状态、AI 编辑边界、编码/注释规范、接手报告和变更报告。
-- **需求与工程设计**：支持 MRD/PRD、应用逻辑、软硬件架构规划、最小固件工程构建及模板接入。
+- **需求与工程设计**：支持 MRD/PRD、应用逻辑和产品仓库模板接入。固件架构规划与最小固件脚手架由 THEM Architecture 承担。
+- **Git 仓库操作**：提供仓库审计、分支与 worktree、变更提交、集成、远端同步、标签和受控恢复。
 - **项目文档正文**：支持项目计划、软件需求规格（SRS）和合并用户/运维内容的用户手册；适用性、路径和索引由 Governance 管理。
 - **旧数据清理**：Governance 提供单项目 Doc Context 清理 CLI，默认 dry-run；详细调用方式与安全前提见[清理契约](skills/embedded-project-governance/references/legacy-context-cleanup.md)。
 
@@ -104,6 +105,6 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 常用命令
 
-Cursor 命令 /use-pm-embedded-project-workflow, /use-pm-embedded-project-intake, /use-pm-embedded-project-scaffold, /use-pm-embedded-change-report, /use-pm-embedded-team-sync
+Cursor 命令 /use-pm-embedded-project-workflow, /use-pm-embedded-project-intake, /use-pm-git-change-commit, /use-pm-embedded-change-report, /use-pm-embedded-team-sync
 
-Codex 可直接调用 $embedded-project-workflow, $embedded-project-intake, $embedded-project-scaffold, $embedded-change-report, $embedded-team-sync
+Codex 可直接调用 $embedded-project-workflow, $embedded-project-intake, $git-change-commit, $embedded-change-report, $embedded-team-sync

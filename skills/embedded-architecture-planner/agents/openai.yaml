@@ -1,4 +1,0 @@
-interface:
-  display_name: "固件架构规划"
-  short_description: "从需求和代码提取模块边界、资源预算和接口。"
-  default_prompt: "使用 $embedded-architecture-planner 从需求和代码提取模块边界、资源预算和接口，指出所需输入和待核实项。"

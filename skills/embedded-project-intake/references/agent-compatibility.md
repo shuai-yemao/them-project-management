@@ -50,5 +50,5 @@ The script copies the entire skill directory and excludes `node_modules` and `.z
 ## Working With Other Skills
 
 - Use `chip-driver-manual` when a datasheet or reference manual must be read to confirm chip facts.
-- Use `embedded-project-scaffold` when the user wants to generate a new minimal project.
+- Use THEM Architecture `embedded-project-scaffold` when the user wants to generate a new minimal project.
 - Use `embedded-build-flash-debug` when the user wants build/flash/debug scripts after intake.

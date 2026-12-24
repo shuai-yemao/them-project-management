@@ -12,6 +12,6 @@ codex plugin marketplace add shuai-yemao/them-project-management --ref main
 
 ## 更新
 
-进入插件管理的「市场」页，在 THEM Project Management 所在行点击「升级」。回到已安装插件，核对版本、中文简介与 16 个注册入口。新会话仍为旧版时按[排障步骤](troubleshooting.md)检查。
+进入插件管理的「市场」页，在 THEM Project Management 所在行点击「升级」。回到已安装插件，核对版本、中文简介与 21 个注册入口。新会话仍为旧版时按[排障步骤](troubleshooting.md)检查。
 
 接手工程需要可读的项目文件。生成报告或同步文档前确认写入范围，缺少资料时保留待核实项。

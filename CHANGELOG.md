@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.3.0 · 2026-12-24
+
+- cc1d0db1 docs(skills): describe the project builder as product-repository setup
+- df8418bb fix(skills): retarget migrated Git and architecture handoff references
+- f2064c20 feat(skills): take ownership of the seven Git Skills and hand off the architecture pair
+
 ## 1.2.0 · 2026-12-20
 
 - 1fde06bf feat(codex): add THEM project-management branding, Chinese prompts and skill guides
