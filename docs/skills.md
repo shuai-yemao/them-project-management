@@ -13,7 +13,7 @@
 | [已有项目接手](../skills/embedded-project-intake/SKILL.md) | `embedded-project-intake` | 列出可选业务路径，按选定范围梳理调用链和验证依据。 |
 | [市场 MRD 分析师](../skills/market-mrd-analyst/SKILL.md) | `market-mrd-analyst` | 用实时证据和机会点对齐生成 MRD |
 | [嵌入式编码规范](../skills/embedded-coding-standard/SKILL.md) | `embedded-coding-standard` | 核对 C/C++ 代码与工程规范，区分自研和第三方代码。 |
-| [最小工程搭建](../skills/embedded-minimal-project-builder/SKILL.md) | `embedded-minimal-project-builder` | 从目标芯片和工具链约束规划最小固件工程。 |
+| [最小工程搭建](../skills/embedded-minimal-project-builder/SKILL.md) | `embedded-minimal-project-builder` | 组织新产品的产品级仓库；固件脚手架交给 THEM Architecture。 |
 | [开发需求交接](../skills/embedded-prd-to-logic/SKILL.md) | `embedded-prd-to-logic` | 把产品需求整理成开发逻辑、接口和待确认项。 |
 | [软件需求规格](../skills/embedded-software-requirements/SKILL.md) | `embedded-software-requirements` | 把 PRD 分解为可追踪、可验证的软件需求。 |
 | [用户手册](../skills/embedded-user-manual/SKILL.md) | `embedded-user-manual` | 编写合并用户操作与必要运维内容的产品手册。 |
