@@ -24,7 +24,7 @@ codex plugin marketplace add shuai-yemao/them-project-management --ref main
 
 交接清单按已核实、待确认和下一步分组。每个里程碑列出交付物及验收依据。
 
-[查看 16 个技能及适用场景](docs/skills.md) · [更多示例](docs/getting-started.md)
+[查看 21 个技能及适用场景](docs/skills.md) · [更多示例](docs/getting-started.md)
 
 ## 依赖与协作
 
@@ -42,7 +42,7 @@ codex plugin marketplace add shuai-yemao/them-project-management --ref main
 
 **为何仍看到旧版？** 先核对市场是否固定在 develop，再检查是否选中了旧插件。参考[安装排障](docs/troubleshooting.md)。
 
-THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 16 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
+THEM Project Management 为嵌入式产品与固件项目提供项目流程、文档治理和团队协作 Skills。仓库包含 21 个 Skills，以及本地注册表、插件清理工具、校验脚本和自动化测试。
 
 ## 项目模式
 
@@ -104,6 +104,6 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 常用命令
 
-Cursor 命令 /use-pm-embedded-project-workflow, /use-pm-embedded-project-intake, /use-pm-embedded-project-scaffold, /use-pm-embedded-change-report, /use-pm-embedded-team-sync
+Cursor 命令 /use-pm-embedded-project-workflow, /use-pm-embedded-project-intake, /use-pm-git-change-commit, /use-pm-embedded-change-report, /use-pm-embedded-team-sync
 
-Codex 可直接调用 $embedded-project-workflow, $embedded-project-intake, $embedded-project-scaffold, $embedded-change-report, $embedded-team-sync
+Codex 可直接调用 $embedded-project-workflow, $embedded-project-intake, $git-change-commit, $embedded-change-report, $embedded-team-sync
