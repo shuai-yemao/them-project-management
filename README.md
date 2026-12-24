@@ -1,6 +1,6 @@
 # THEM Project Management
 
-**当前版本 1.1.1** · [自动发布与恢复](docs/release.md)
+**当前版本 1.3.0** · [自动发布与恢复](docs/release.md)
 
 接手嵌入式项目，整理需求、里程碑和交接文档。
 
