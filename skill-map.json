@@ -50,12 +50,6 @@
       "projectionPath": "skills/market-mrd-analyst"
     },
     {
-      "id": "embedded-architecture-planner",
-      "kind": "canonical",
-      "sourcePath": "skills/embedded-architecture-planner",
-      "projectionPath": "skills/embedded-architecture-planner"
-    },
-    {
       "id": "embedded-coding-standard",
       "kind": "canonical",
       "sourcePath": "skills/embedded-coding-standard",
@@ -74,12 +68,6 @@
       "projectionPath": "skills/embedded-prd-to-logic"
     },
     {
-      "id": "embedded-project-scaffold",
-      "kind": "canonical",
-      "sourcePath": "skills/embedded-project-scaffold",
-      "projectionPath": "skills/embedded-project-scaffold"
-    },
-    {
       "id": "embedded-software-requirements",
       "kind": "canonical",
       "sourcePath": "skills/embedded-software-requirements",
@@ -96,6 +84,48 @@
       "kind": "canonical",
       "sourcePath": "skills/mrd-to-prd",
       "projectionPath": "skills/mrd-to-prd"
+    },
+    {
+      "id": "git-repository-audit",
+      "kind": "canonical",
+      "sourcePath": "skills/git-repository-audit",
+      "projectionPath": "skills/git-repository-audit"
+    },
+    {
+      "id": "git-branch-worktree",
+      "kind": "canonical",
+      "sourcePath": "skills/git-branch-worktree",
+      "projectionPath": "skills/git-branch-worktree"
+    },
+    {
+      "id": "git-change-commit",
+      "kind": "canonical",
+      "sourcePath": "skills/git-change-commit",
+      "projectionPath": "skills/git-change-commit"
+    },
+    {
+      "id": "git-integration",
+      "kind": "canonical",
+      "sourcePath": "skills/git-integration",
+      "projectionPath": "skills/git-integration"
+    },
+    {
+      "id": "git-remote-sync",
+      "kind": "canonical",
+      "sourcePath": "skills/git-remote-sync",
+      "projectionPath": "skills/git-remote-sync"
+    },
+    {
+      "id": "git-tags",
+      "kind": "canonical",
+      "sourcePath": "skills/git-tags",
+      "projectionPath": "skills/git-tags"
+    },
+    {
+      "id": "git-recovery",
+      "kind": "canonical",
+      "sourcePath": "skills/git-recovery",
+      "projectionPath": "skills/git-recovery"
     }
   ]
 }
